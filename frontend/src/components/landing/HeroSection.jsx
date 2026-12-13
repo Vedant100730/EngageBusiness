@@ -50,20 +50,20 @@ export default function HeroSection() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
               <Link to="/signup">
                 <Button
-                  variant="gradient"
+                  variant="primary"
                   size="lg"
                   rightIcon={<ArrowRight size={18} />}
-                  className="bg-white text-primary-700 hover:bg-primary-50 shadow-card-lg font-semibold"
+                  className="shadow-card-lg font-semibold"
                 >
                   Get Started Free
                 </Button>
               </Link>
               <a href="#features">
                 <Button
-                  variant="outline"
+                  variant="ghost"
                   size="lg"
                   leftIcon={<Play size={16} />}
-                  className="border-white/30 text-white hover:bg-white/10 hover:border-white/50"
+                  className="border border-white/40 text-white hover:bg-white/15 hover:border-white/60"
                 >
                   Explore Features
                 </Button>

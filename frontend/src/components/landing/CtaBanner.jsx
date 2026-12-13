@@ -29,8 +29,9 @@ export default function CtaBanner() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link to="/signup">
               <Button
+                variant="primary"
                 size="lg"
-                className="bg-white text-primary-700 hover:bg-primary-50 font-semibold shadow-card-lg"
+                className="font-semibold shadow-card-lg"
                 rightIcon={<ArrowRight size={18} />}
               >
                 Get Started Free
@@ -38,9 +39,9 @@ export default function CtaBanner() {
             </Link>
             <a href="#features">
               <Button
-                variant="outline"
+                variant="ghost"
                 size="lg"
-                className="border-white/30 text-white hover:bg-white/10"
+                className="border border-white/40 text-white hover:bg-white/15 hover:border-white/60"
               >
                 Learn More
               </Button>

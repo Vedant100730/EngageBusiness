@@ -1,4 +1,4 @@
-import { ShieldCheck, RefreshCw, Key, AlertTriangle } from 'lucide-react'
+import { ShieldCheck, RefreshCw, Key } from 'lucide-react'
 
 const PLATFORMS = [
   {
@@ -7,7 +7,6 @@ const PLATFORMS = [
       'Connect your Instagram Business or Creator account to manage post and reel comments, understand follower sentiment, and reply directly from EngageBusiness.',
     bgColor: 'from-pink-500 to-purple-600',
     capabilities: ['Post comment retrieval', 'Sentiment analysis', 'AI reply suggestions', 'Human-approved publishing'],
-    status: 'Requires Meta Developer App setup',
   },
   {
     name: 'Facebook',
@@ -15,7 +14,6 @@ const PLATFORMS = [
       'Connect your Facebook Page to monitor customer comments, track engagement, and respond to feedback across your Facebook presence.',
     bgColor: 'from-blue-500 to-blue-700',
     capabilities: ['Page comment management', 'Comment sentiment analysis', 'AI reply generation', 'Reply publishing'],
-    status: 'Requires Meta Developer App setup',
   },
   {
     name: 'YouTube',
@@ -23,7 +21,6 @@ const PLATFORMS = [
       'Connect your YouTube channel to manage video comments, understand viewer feedback, and engage with your audience through AI-assisted replies.',
     bgColor: 'from-red-500 to-red-700',
     capabilities: ['Video comment retrieval', 'Sentiment analysis', 'AI reply suggestions', 'Reply publishing via API'],
-    status: 'Requires Google OAuth credentials',
   },
 ]
 
@@ -62,16 +59,12 @@ export default function IntegrationsSection() {
 
         {/* Platform cards */}
         <div className="grid md:grid-cols-3 gap-6 mb-12">
-          {PLATFORMS.map(({ name, description, bgColor, capabilities, status }) => (
+          {PLATFORMS.map(({ name, description, bgColor, capabilities }) => (
             <div key={name} className="card-hover p-6">
               <div className="flex items-start gap-4 mb-4">
                 <PlatformIcon name={name} bgColor={bgColor} />
                 <div>
                   <h3 className="text-lg font-semibold text-surface-900">{name}</h3>
-                  <span className="inline-flex items-center gap-1 text-xs text-warning-600 font-medium mt-0.5">
-                    <AlertTriangle size={10} />
-                    {status}
-                  </span>
                 </div>
               </div>
 

@@ -725,6 +725,9 @@ Comprehensive test suite, security audit, and production deployment preparation.
 - Replaced raw exception text in API error responses/logging with generic client messages and sanitized server logs.
 - Added production configuration coverage for Redis-backed limiter settings and IP key selection.
 - Initialized the local Git repository and pushed the reviewed source to the public `Vedant100730/EngageBusiness` GitHub repository (`main`, initial application commit). Confirmed real backend/frontend `.env` files were ignored; only example templates were included.
+- Pinned the Render backend to Python 3.11 after the default Python 3.14 build could not install the pinned `pydantic-core`; Render backend deployment now succeeds.
+- Deployed the frontend to Vercel and the backend to Render. Updated the production CORS allowlist for the deployed frontend origin.
+- Improved public landing page CTA contrast, removed platform credential/setup warnings from marketing cards, and removed paid plan offers until billing is implemented.
 
 ### Verification status
 - Backend full suite: 48 passed (`python -m pytest tests -q`, run outside the sandbox so Windows could create its asyncio socket pair).
@@ -735,6 +738,6 @@ Comprehensive test suite, security audit, and production deployment preparation.
 ### Remaining before Phase 12 can be marked complete
 - Add route-level tests for reply approval/publishing, malformed request bodies, and broader tenant isolation; current owner-scope tests are mocked service tests, not Supabase RLS integration tests.
 - Complete live Supabase/RLS and provider deployment checks, including a cross-tenant access attempt against the deployed environment.
-- Connect the pushed repository to Render and deploy the backend web service. Render currently has the Key Value resource only; no backend web service is deployed.
-- Deploy the frontend, then confirm deployment domains, provider redirect allowlists, production secrets, and runtime behavior.
+- Finish live production smoke checks for signup/login, API connectivity, and CORS using the deployed Vercel origin.
+- Confirm production provider redirect allowlists and complete Meta/Google OAuth verification when their app credentials and platform approvals are ready.
 - Replace the in-memory OAuth state store before running multiple backend instances.

@@ -99,7 +99,7 @@ export const SIDEBAR_NAV = [
   { key: 'settings',         label: 'Settings',          icon: 'Settings',        path: '/dashboard/settings' },
 ]
 
-// Pricing tiers (placeholder — no payment yet)
+// Only the currently available free plan is shown until billing is implemented.
 export const PRICING_TIERS = [
   {
     name: 'Starter',
@@ -113,40 +113,7 @@ export const PRICING_TIERS = [
       'Manual reply suggestions',
       'Basic analytics',
     ],
-    cta: 'Get Started Free',
-    highlighted: false,
-  },
-  {
-    name: 'Professional',
-    price: '$29',
-    period: '/month',
-    description: 'For growing businesses managing active communities.',
-    features: [
-      '5 social accounts',
-      'Unlimited comments',
-      'AI reply generation',
-      'Business recommendations',
-      'Advanced analytics',
-      'Priority support',
-    ],
-    cta: 'Start Free Trial',
-    highlighted: true,
-  },
-  {
-    name: 'Business',
-    price: '$79',
-    period: '/month',
-    description: 'For agencies and brands with high-volume needs.',
-    features: [
-      'Unlimited social accounts',
-      'Unlimited comments',
-      'All AI features',
-      'Custom AI tone training',
-      'Team collaboration',
-      'API access',
-      'Dedicated support',
-    ],
-    cta: 'Contact Sales',
+    cta: 'Create Free Account',
     highlighted: false,
   },
 ]
