@@ -35,14 +35,14 @@ export default function Navbar() {
         'fixed top-0 inset-x-0 z-40 transition-all duration-300',
         scrolled
           ? 'bg-white/95 backdrop-blur-md shadow-card border-b border-surface-100'
-          : 'bg-transparent'
+          : 'bg-primary-950/20 backdrop-blur-sm'
       )}
     >
       <div className="container-site">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" aria-label="EngageBusiness home">
-            <Logo size="sm" />
+            <Logo size="sm" dark={!scrolled} />
           </Link>
 
           {/* Desktop nav links */}
@@ -52,8 +52,10 @@ export default function Navbar() {
                 key={label}
                 href={href}
                 className={clsx(
-                  'nav-link rounded-md px-3 py-2 hover:bg-surface-100',
-                  scrolled ? 'text-surface-700' : 'text-surface-800'
+                  'nav-link rounded-md px-3 py-2',
+                  scrolled
+                    ? 'text-surface-700 hover:text-surface-900 hover:bg-surface-100'
+                    : 'text-white hover:text-white hover:bg-white/10'
                 )}
               >
                 {label}
@@ -64,7 +66,13 @@ export default function Navbar() {
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <Link to="/login">
-              <Button variant="ghost" size="sm">Login</Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                className={scrolled ? '' : 'text-white hover:bg-white/10'}
+              >
+                Login
+              </Button>
             </Link>
             <Link to="/signup">
               <Button variant="primary" size="sm">Get Started</Button>
@@ -73,7 +81,12 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
-            className="lg:hidden p-2 rounded-lg text-surface-700 hover:bg-surface-100 transition-colors"
+            className={clsx(
+              'lg:hidden p-2 rounded-lg transition-colors',
+              scrolled
+                ? 'text-surface-700 hover:bg-surface-100'
+                : 'text-white hover:bg-white/10'
+            )}
             onClick={() => setMenuOpen(v => !v)}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
