@@ -2,9 +2,9 @@
 
 This guide prepares the application for a Vercel frontend and Render backend deployment. It does not deploy the app or change the live Supabase project.
 
-## 0. Publish the source repository first
+## 0. Repository source
 
-The local `C:\EngageBusiness` workspace currently has no Git repository or remote. Initialize a repository, review the files, commit the application source and deployment templates, and push it to GitHub (or another Git provider) before creating Render/Vercel services. Confirm real `.env` files remain untracked; only example templates belong in Git.
+The application source is available in the public GitHub repository [`Vedant100730/EngageBusiness`](https://github.com/Vedant100730/EngageBusiness), on the `main` branch. Real `backend/.env` and `frontend/.env` files are excluded by `.gitignore`; only example templates belong in Git. Render and Vercel still need to be connected to this repository before deploying their services.
 
 ## 1. Prepare production URLs
 

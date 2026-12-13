@@ -724,6 +724,7 @@ Comprehensive test suite, security audit, and production deployment preparation.
 - Enforced JSON media types for API mutations and added tests for content-type rejection and auth rate limits.
 - Replaced raw exception text in API error responses/logging with generic client messages and sanitized server logs.
 - Added production configuration coverage for Redis-backed limiter settings and IP key selection.
+- Initialized the local Git repository and pushed the reviewed source to the public `Vedant100730/EngageBusiness` GitHub repository (`main`, initial application commit). Confirmed real backend/frontend `.env` files were ignored; only example templates were included.
 
 ### Verification status
 - Backend full suite: 48 passed (`python -m pytest tests -q`, run outside the sandbox so Windows could create its asyncio socket pair).
@@ -732,8 +733,8 @@ Comprehensive test suite, security audit, and production deployment preparation.
 - Frontend Vite production build: passed; Vite reports the existing 1 MB bundle-size advisory.
 
 ### Remaining before Phase 12 can be marked complete
-- Git/deployment blocker: `C:\EngageBusiness` has no `.git` directory, commit history, or configured remote. The source and deployment files exist only in this local workspace; Render cannot deploy this code until it is initialized as a repository and pushed to a Git provider.
 - Add route-level tests for reply approval/publishing, malformed request bodies, and broader tenant isolation; current owner-scope tests are mocked service tests, not Supabase RLS integration tests.
 - Complete live Supabase/RLS and provider deployment checks, including a cross-tenant access attempt against the deployed environment.
-- Confirm deployment domains, provider redirect allowlists, production Redis, and actual secret environment values before deploying. Render currently has the Key Value resource only; no backend web service is deployed.
+- Connect the pushed repository to Render and deploy the backend web service. Render currently has the Key Value resource only; no backend web service is deployed.
+- Deploy the frontend, then confirm deployment domains, provider redirect allowlists, production secrets, and runtime behavior.
 - Replace the in-memory OAuth state store before running multiple backend instances.
