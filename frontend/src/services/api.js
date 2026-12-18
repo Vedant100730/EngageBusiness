@@ -62,7 +62,7 @@ api.interceptors.response.use(
 // ── Auth endpoints ────────────────────────────────────────────────────────────
 export const authApi = {
   me:     ()    => api.get('/api/v1/auth/me'),
-  verify: ()    => api.post('/api/v1/auth/verify'),
+  verify: ()    => api.post('/api/v1/auth/verify', {}),
   status: ()    => api.get('/api/v1/auth/status'),
 }
 
@@ -71,7 +71,7 @@ export const businessApi = {
   getMyBusiness:      ()         => api.get('/api/v1/businesses/me'),
   create:             (data)     => api.post('/api/v1/businesses', data),
   update:             (id, data) => api.put(`/api/v1/businesses/${id}`, data),
-  completeOnboarding: (id)       => api.post(`/api/v1/businesses/${id}/complete-onboarding`),
+  completeOnboarding: (id)       => api.post(`/api/v1/businesses/${id}/complete-onboarding`, {}),
   deactivate:         (id)       => api.delete(`/api/v1/businesses/${id}`),
 }
 
@@ -124,7 +124,7 @@ export const replyApi = {
 
 export const insightsApi = {
   list: (params = {}) => api.get('/api/v1/insights', { params }),
-  generate: () => api.post('/api/v1/insights/generate'),
+  generate: () => api.post('/api/v1/insights/generate', {}),
   markRead: (insightId) => api.put(`/api/v1/insights/${insightId}/read`),
   dismiss: (insightId) => api.put(`/api/v1/insights/${insightId}/dismiss`),
 }
