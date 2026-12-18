@@ -3,6 +3,9 @@
 
 # ── Core framework ────────────────────────────────────────────────────────────
 fastapi==0.115.4
+# FastAPI 0.115.4 supports Starlette <0.42. Keeping this explicit prevents
+# newer Starlette major versions from breaking APIRouter initialization.
+starlette==0.41.3
 uvicorn[standard]==0.32.0
 pydantic==2.9.2
 pydantic-settings==2.6.1
