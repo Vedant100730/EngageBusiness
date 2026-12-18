@@ -116,7 +116,9 @@ export const replyApi = {
   generate: (commentId, style) => api.post(`/api/v1/ai/reply/${commentId}`, { style }, { timeout: 120000 }),
   edit: (suggestionId, editedText) => api.put(`/api/v1/ai/reply/suggestions/${suggestionId}`, { edited_text: editedText }),
   regenerate: (suggestionId) => api.post(`/api/v1/ai/reply/suggestions/${suggestionId}/regenerate`, {}, { timeout: 120000 }),
-  approve: (suggestionId) => api.post(`/api/v1/ai/reply/suggestions/${suggestionId}/approve`),
+  // The API enforces JSON content type for every mutation. Send an empty JSON
+  // object because approval has no fields but still changes server state.
+  approve: (suggestionId) => api.post(`/api/v1/ai/reply/suggestions/${suggestionId}/approve`, {}),
   publish: (suggestionId) => api.post(`/api/v1/ai/reply/suggestions/${suggestionId}/publish`, {}, { timeout: 60000 }),
 }
 
